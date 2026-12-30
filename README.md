@@ -8,6 +8,7 @@ An anonymous notebook for resolutions and goals. Everyone writes under a made-up
 - **Pages:** a goal with an if-then plan, daily tasks, progress diary, and achieved or set-aside states.
 - **Motivation:** gold stars, streaks with one rest day a week, badges, a calendar and a daily line.
 - **Every day:** a daily entry (done, partly or missed) with an update, shown as a day-by-day record.
+- **Welcome:** three short screens, then planting a first goal.
 - **Home:** share a goal or an opinion, and read, agree with and reply to others'. Daily entry, sprout and helping live on Today.
 - **Help one person:** each day the home page shows one person who could use a reply.
 - **Your sprout:** a plant that grows with each day kept, a garden in each circle, and a week you can copy and share.

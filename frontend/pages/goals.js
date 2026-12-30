@@ -186,8 +186,9 @@ ${g.mine && g.status === 'active' && /^\s*(i will )?(stop|quit|no |don'?t|do not
 </div>`;
 }
 
-const todayPage = ({ me, goals, kept, help, daily }) => html`
+const todayPage = ({ me, planted, goals, kept, help, daily }) => html`
 <h1>Today</h1>
+${planted && html`<p class="box due-line" role="status"><b>Planted.</b> Come back once you've done it, and record the day below to water it.</p>`}
 ${goals.filter((g) => g.lapsed).map((g) => welcome(me, g))}
 ${plantCard(kept.total, kept.today)}
 ${goals.length

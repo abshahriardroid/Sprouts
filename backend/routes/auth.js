@@ -4,6 +4,7 @@ const { get, run } = require('../db');
 const { HttpError, fail, sha, limit, route, redirect, render } = require('../http');
 const { validZone } = require('../dates');
 const pages = require('../../frontend/pages/auth');
+const onboarding = require('../../frontend/pages/onboarding');
 
 const scrypt = promisify(crypto.scrypt);
 const SESSION_DAYS = 30;
@@ -40,6 +41,13 @@ async function startSession(res, memberId) {
 }
 const endSession = (res) => res.setHeader('Set-Cookie', cookie('', 0));
 
+route('GET', /^\/welcome$/, ({ res, me, url }) => {
+  if (me) return redirect(res, '/');
+  const step = Math.min(onboarding.STEPS.length, Math.max(1, parseInt(url.searchParams.get('step'), 10) || 1));
+  render(res, null, 'Welcome', onboarding.welcomeSteps(step));
+}, { open: true });
+route('GET', /^\/start$/, ({ res, me }) => render(res, me, 'Your first goal', onboarding.startPage(me)));
+
 const titles = { signup: 'Open a notebook', login: 'Sign in', recover: 'Reset password' };
 for (const [mode, title] of Object.entries(titles)) {
   route('GET', new RegExp(`^/${mode}$`), ({ res, me }) => (me ? redirect(res, '/') : render(res, null, title, pages.authPage(mode))), { open: true });
@@ -74,7 +82,7 @@ openForm('signup', async ({ res, form, ip }, username) => {
     throw e;
   }
   await startSession(res, member.id);
-  render(res, null, 'Save your recovery code', pages.welcomePage(pen, code));
+  render(res, null, 'Save your recovery code', pages.welcomePage(pen, code, '/start'));
 });
 
 openForm('login', async ({ res, form, ip }, username) => {

@@ -14,7 +14,7 @@ function plant(days, size = 120) {
   const top = 76 - height;
   const pairs = [0, 1, 1, 2, 3, 3, 3, 4][stage];
   return html`<svg class="plant" viewBox="0 0 100 110" width="${size}" height="${Math.round(size * 1.1)}" role="img" aria-label="${STAGES[stage][1]}">
-  ${stage === 0 ? html`<ellipse class="seed" cx="50" cy="75" rx="6" ry="4"/>` : html`<path class="stem" d="M50 78V${top}"/>`}
+  ${stage === 0 ? html`<ellipse class="seed" cx="50" cy="75" rx="6" ry="4"/>` : html`<path class="stem" pathLength="100" d="M50 78V${top}"/>`}
   ${Array.from({ length: pairs }, (_, i) => { const y = 72 - i * (height / (pairs + 0.6)); return [leaf(y, -1), leaf(y - 4, 1)]; })}
   ${stage === 5 && html`<circle class="bud" cx="50" cy="${top}" r="6"/>`}
   ${stage >= 6 && flower(50, top)}

@@ -299,6 +299,20 @@ test('opinions are shared on the home page, answered and agreed with', async () 
   assert.equal((await hal(page)).status, 404);
 });
 
+test('a newcomer is welcomed step by step and plants a first goal', async () => {
+  const jo = client();
+  assert.equal((await jo('/')).location, '/welcome');
+  assert.ok((await jo('/welcome')).body.includes('Every goal starts as a seed'));
+  assert.ok((await jo('/welcome?step=3')).body.includes('href="/signup"'));
+  assert.ok((await jo('/welcome?step=99')).body.includes('Grow beside other people'));
+  assert.equal((await jo('/start')).location, '/login');
+  await jo.signup('jo_secret');
+  const start = (await jo('/start')).body;
+  assert.ok(start.includes('Plant your first goal') && !start.includes('class="rail"'));
+  assert.equal((await jo('/goals', { title: 'Water the basil', topic: 'habits', from: 'start' })).location, '/today?planted=1');
+  assert.ok((await jo('/today?planted=1')).body.includes('Planted.'));
+});
+
 test('letters stay sealed until their day', async () => {
   assert.equal((await alice('/letters', { body: 'too soon', opens_on: '2000-01-01' })).status, 400);
   await alice('/letters', { body: 'A secret hope', opens_on: '2099-01-01' });

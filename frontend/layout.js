@@ -51,6 +51,7 @@ function rightRail(me, { today, year, left, dayOfYear, stars, streak, tasks, tod
 }
 
 module.exports = function layout({ title, me, body, error, side, url }) {
+  const onboard = url.pathname === '/welcome' || url.pathname === '/start';
   const topic = url.searchParams.get('topic');
   const show = url.searchParams.get('show');
   const here = (path) => ((url.pathname === path || (path !== '/' && url.pathname.startsWith(`${path}/`))) && !topic && !show ? 'page' : 'false');
@@ -64,18 +65,18 @@ module.exports = function layout({ title, me, body, error, side, url }) {
 <title>${title} | Sprout</title>
 <link rel="stylesheet" href="/style.css">
 </head>
-<body class="${me ? 'in' : 'out'}">
+<body class="${me ? 'in' : 'out'}${onboard ? ' onboard' : ''}">
 <header class="top">
   <a class="brand" href="/">Sprout</a>
-  ${me
+  ${me && !onboard
     ? html`<form class="find" method="get" action="/" role="search"><input type="search" name="q" maxlength="60" value="${url.searchParams.get('q')}" placeholder="Search resolutions" aria-label="Search resolutions"></form>
       <a class="button" href="/new"><i>New<span> resolution</span></i></a>
       <a class="icon" href="/mail" aria-label="Notifications, ${me.unread} unread">${icon('bell')}${me.unread > 0 && html`<b>${me.unread}</b>`}</a>
       <a class="mine" href="/me">${avatar(me.pen, 32)} <span>${me.pen}</span></a>`
-    : html`<a class="button" href="/login">Sign in</a>`}
+    : !me && html`<a class="button" href="/login">Sign in</a>`}
 </header>
 <div class="shell ${side ? 'with-side' : ''}">
-${me && html`<nav class="rail" aria-label="Main">
+${me && !onboard && html`<nav class="rail" aria-label="Main">
   <div class="main-links">
     ${item('/', 'home', 'Home')}${item('/today', 'today', 'Today')}${item('/circles', 'circles', 'Circles', me.circle_unread)}${item('/bottles', 'bottles', 'Bottles', me.bottle_unread)}${item('/rooms', 'rooms', 'Rooms')}${item('/letterbox', 'box', 'Letterbox', me.letters)}${item('/forums', 'forum', 'Forums')}${item('/me', 'me', 'Me')}
   </div>

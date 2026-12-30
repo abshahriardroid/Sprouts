@@ -66,7 +66,7 @@ async function handle(req, res) {
     for (const r of routes) {
       const match = r.method === req.method && r.pattern.exec(url.pathname);
       if (!match) continue;
-      if (!r.open && !me) return redirect(res, req.method === 'GET' && url.pathname === '/' ? '/signup' : '/login');
+      if (!r.open && !me) return redirect(res, req.method === 'GET' && url.pathname === '/' ? '/welcome' : '/login');
       let form;
       if (req.method === 'POST') {
         if (req.headers['sec-fetch-site'] === 'cross-site') fail(403, 'That request came from another site.');

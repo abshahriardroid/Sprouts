@@ -111,7 +111,8 @@ route('POST', /^\/goals$/, async ({ res, me, form }) => {
     for (const t of tasks) await tx.run('INSERT INTO tasks (goal_id, title) VALUES (?, ?)', goal.id, t);
     return goal.id;
   });
-  redirect(res, `/goals/${id}${care(fields[0], fields[1])}`);
+  const risk = care(fields[0], fields[1]);
+  redirect(res, form.get('from') === 'start' && !risk ? '/today?planted=1' : `/goals/${id}${risk}`);
 });
 
 route('GET', /^\/goals\/(\d+)$/, async ({ res, me, url, params: [id] }) => {
@@ -189,10 +190,10 @@ route('POST', /^\/goals\/(\d+)\/delete$/, async ({ res, me, params: [id] }) => {
   redirect(res, '/today');
 });
 
-route('GET', /^\/today$/, async ({ res, me }) => {
+route('GET', /^\/today$/, async ({ res, me, url }) => {
   const mine = await myActive(me);
   for (const g of mine) g.tasks = await q.tasksFor(g);
-  render(res, me, 'Today', pages.todayPage({ me, goals: mine, kept: await q.keptDays(me), help: await helpOne(me), daily: await daily(me) }), { side: await q.margin(me) });
+  render(res, me, 'Today', pages.todayPage({ me, planted: url.searchParams.has('planted'), goals: mine, kept: await q.keptDays(me), help: await helpOne(me), daily: await daily(me) }), { side: await q.margin(me) });
 });
 
 module.exports = { care };
